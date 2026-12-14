@@ -1,0 +1,1 @@
+{"dependencies":{"genlayer-js":"2.2.0"},"description":"DealCourt — Internet Court adjudication for agent-to-agent deals, judged by a GenLayer Intelligent Contract","name":"dealcourt","private":true,"scripts":{"deploy":"node scripts/deploy.mjs","serve":"python3 -m http.server 8000 --directory frontend","test":"python3 tests/test_deal_court.py"},"type":"module","version":"0.1.0"}

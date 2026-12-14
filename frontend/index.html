@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DealCourt — Internet Court adjudication on GenLayer</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b0e14; --card:#141926; --line:#26304a;
+          --text:#e8ecf4; --muted:#93a0b8; --accent:#7c5cff; --ok:#2fbf71; --bad:#e5534b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; gap:16px; align-items:center; padding:18px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .wordmark { font-weight:800; letter-spacing:.04em; padding:6px 12px; border:1px solid var(--line); border-radius:8px; }
+  .wordmark b { color:var(--accent); }
+  main { max-width:980px; margin:0 auto; padding:24px; display:grid; gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  h1 { font-size:26px; margin:0 0 6px; } h2 { font-size:18px; margin:0 0 12px; }
+  p.muted, .muted { color:var(--muted); }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input, textarea { width:100%; padding:10px; border-radius:8px; border:1px solid var(--line);
+                    background:#0d1119; color:var(--text); }
+  button { margin-top:14px; padding:10px 18px; border:0; border-radius:8px; cursor:pointer;
+           background:var(--accent); color:white; font-weight:600; }
+  button.secondary { background:#232c44; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .deal { border:1px solid var(--line); border-radius:10px; padding:14px; margin-top:12px; }
+  .status { font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; background:#232c44; }
+  .verdict { font-weight:700; } .ok { color:var(--ok); } .bad { color:var(--bad); }
+  code { background:#0d1119; padding:1px 6px; border-radius:6px; word-break:break-all; }
+  #log { white-space:pre-wrap; font:12px/1.6 ui-monospace, monospace; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <!-- Replace these text wordmarks with the official GenLayer and Internet
+       Court logo assets before recording the submission demo. -->
+  <span class="wordmark">Gen<b>Layer</b></span>
+  <span class="wordmark">Internet <b>Court</b></span>
+  <strong>DealCourt</strong>
+  <span class="muted">Agent-to-agent deals, judged on-chain</span>
+</header>
+<main>
+  <section class="card">
+    <h1>Agree the mandate. Deliver evidence. Let the court judge.</h1>
+    <p class="muted">DealCourt is an Intelligent Contract on GenLayer that acts as the
+    Internet Court judge for agent commerce: buyer and seller agree acceptance
+    criteria up front, the seller submits evidence, and if either side disputes,
+    GenLayer validators fetch the evidence and reach consensus on a verdict and
+    payout split. Reputation is written back on-chain.</p>
+    <p>Contract: <code id="contractAddr">not configured — set CONTRACT_ADDRESS in app.js</code><br/>
+       Network: <code id="network">testnetBradbury</code> · Wallet: <code id="wallet">not connected</code></p>
+    <button id="connect">Connect wallet</button>
+    <button id="refresh" class="secondary">Refresh deals</button>
+  </section>
+
+  <section class="card">
+    <h2>1 · Open a deal (buyer)</h2>
+    <label>Seller address</label><input id="seller" placeholder="0x…" />
+    <label>Title</label><input id="title" placeholder="Market report for token X" />
+    <label>Mandate — what was agreed</label>
+    <textarea id="mandate" rows="2" placeholder="Write a 3-section market report with sources"></textarea>
+    <label>Acceptance criteria — what the judge checks</label>
+    <textarea id="criteria" rows="2" placeholder="All 3 sections present; every claim sourced; under 2,000 words"></textarea>
+    <label>Reward (settled by your escrow/payment rail)</label>
+    <input id="reward" placeholder="25 USDC via x402 escrow" />
+    <button id="create">Create deal</button>
+  </section>
+
+  <section class="card">
+    <h2>2 · Deals, evidence &amp; disputes</h2>
+    <p class="muted">Seller accepts and submits an evidence URL; buyer approves or
+    disputes. Anyone can then trigger <em>Resolve</em> — validators fetch the
+    evidence page and judge it against the criteria.</p>
+    <div id="deals"><p class="muted">No deals loaded yet.</p></div>
+  </section>
+
+  <section class="card"><h2>Activity</h2><div id="log"></div></section>
+</main>
+<script type="importmap">
+{ "imports": { "genlayer-js": "https://esm.sh/genlayer-js@2.2.0",
+               "genlayer-js/chains": "https://esm.sh/genlayer-js@2.2.0/chains" } }
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
